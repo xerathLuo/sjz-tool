@@ -21,6 +21,8 @@ npm ci
 npm start
 ```
 
+`npm ci` 会下载项目依赖，首次执行 `npm start` 还可能下载 Electron 运行时。下载完成后可断网进入演示模式。
+
 ## 使用步骤
 
 ### 准备物品图鉴
