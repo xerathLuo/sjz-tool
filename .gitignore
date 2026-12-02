@@ -1,0 +1,12 @@
+node_modules/
+out/
+*.sqlite*
+npm-debug.log*
+.env
+.env.*
+/src/catalog-data.json
+/src/loot-data/icons.json.gz
+/delta-mosaic-demo/
+/design-proposals/
+/drink-craft-demo/
+/*.exe

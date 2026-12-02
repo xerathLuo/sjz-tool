@@ -1,0 +1,76 @@
+{
+  "name": "xts-desk",
+  "productName": "XTS Desk",
+  "version": "0.1.6",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Delta Force match history and offline loot recognition",
+  "author": "XTS Desk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xerathLuo/sjz-tool.git"
+  },
+  "main": "src/main.cjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "make": "electron-forge make --platform=win32 --arch=x64",
+    "make:installer": "electron-builder --win nsis --x64 --publish never"
+  },
+  "config": {
+    "forge": "./forge.config.cjs"
+  },
+  "build": {
+    "appId": "com.xtsdesk.desktop",
+    "directories": {
+      "output": "out/installer"
+    },
+    "files": [
+      "src/**/*",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "!src/catalog-data.json",
+      "!src/loot-data/icons.json.gz",
+      "!node_modules/tesseract.js/dist/**",
+      "!node_modules/tesseract.js/examples/**",
+      "!node_modules/tesseract.js-core/*.wasm.js"
+    ],
+    "asarUnpack": [
+      "src/loot-*.cjs",
+      "src/loot-data/**",
+      "node_modules/**"
+    ],
+    "win": {
+      "icon": "build/icon.svg",
+      "signExecutable": false
+    },
+    "nsis": {
+      "artifactName": "XtsDesk-Setup-${version}-win-x64.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "installerLanguages": ["zh_CN"],
+      "language": "2052",
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "三角洲战绩台",
+      "uninstallDisplayName": "三角洲战绩台 ${version}",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "8.0.1",
+    "@electron-forge/maker-zip": "8.0.1",
+    "electron": "44.11.6",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0",
+    "tesseract.js": "7.0.0"
+  }
+}

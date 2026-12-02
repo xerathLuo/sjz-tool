@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>三角洲战绩台</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+  <script defer src="./loot-review.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>三角洲战绩台</strong>
+          <span>桌面版</span>
+        </div>
+      </div>
+      <nav class="navigation" aria-label="主导航">
+        <button class="nav-item active" type="button" data-view="matches" aria-current="page"><span class="nav-icon" aria-hidden="true">≡</span>战绩</button>
+        <button class="nav-item" type="button" data-view="daily"><span class="nav-icon" aria-hidden="true">▤</span>日报</button>
+        <button class="nav-item" type="button" data-view="weekly"><span class="nav-icon" aria-hidden="true">▦</span>周报</button>
+        <button class="nav-item" type="button" data-view="catalog"><span class="nav-icon" aria-hidden="true">▧</span>物品图鉴</button>
+        <button class="nav-item" type="button" data-view="passwords"><span class="nav-icon" aria-hidden="true">#</span>每日密码</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="account-mark" id="account-mark" aria-hidden="true">例</div>
+        <div class="account">
+          <strong id="account-name">正在加载</strong>
+          <span id="account-source">本机数据库</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-info">
+          <span class="status" id="connection-status" data-tone="sample">演示数据</span>
+          <span id="topbar-date" class="topbar-date"></span>
+        </div>
+        <div class="topbar-actions">
+          <div class="segment" role="group" aria-label="数据来源">
+            <button type="button" data-source="sample" aria-pressed="true">演示</button>
+            <button type="button" data-source="live" aria-pressed="false">WeGame</button>
+          </div>
+          <button id="wegame-button" class="button button-secondary" type="button" hidden>登录 WeGame</button>
+          <button id="wegame-logout" class="button button-secondary" type="button" hidden>退出 WeGame</button>
+          <button id="sync-button" class="button button-primary" type="button">连接 WeGame</button>
+        </div>
+      </header>
+      <div class="workspace-body">
+        <div class="notice" id="global-notice" role="status" hidden></div>
+        <div id="page" aria-live="off">
+          <div class="empty-state">正在加载桌面数据…</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
